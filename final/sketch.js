@@ -5,11 +5,10 @@ let flakes = [];
 
 function preload() {
   bgImage = loadImage("background.png");
-  music = loadSound("music.mp3.mp3");
 }
-
 function setup() {
   createCanvas(800, 500);
+  music = loadSound("music.mp3");
 }
 
 function draw() {
