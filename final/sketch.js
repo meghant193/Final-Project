@@ -5,7 +5,7 @@ let flakes = [];
 
 function preload() {
   bgImage = loadImage("background.png");
-  music = loadSound("music.mp3");
+  music = loadSound("music.mp3.mp3");
 }
 
 function setup() {
