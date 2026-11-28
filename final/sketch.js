@@ -1,17 +1,85 @@
+
 let bgImage;
+let music;
+let flakes = [];
+
+function preload() {
+  bgImage = loadImage("background.png");
+  music = loadSound("music.mp3");
+}
 
 function setup() {
   createCanvas(800, 500);
-
-  loadImage("background.png", function (img) {
-    bgImage = img;
-  });
 }
 
 function draw() {
-  background(220);
-
   if (bgImage) {
     image(bgImage, 0, 0, width, height);
+  } else {
+    background(20, 40, 70);
+  }
+
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    let f = flakes[i];
+
+    f.x += f.vx;
+    f.y += f.vy;
+    f.rotation += f.spin;
+    f.life--;
+
+    push();
+    translate(f.x, f.y);
+    rotate(f.rotation);
+
+    stroke(255, 255, 255, 230);
+    strokeWeight(1.5);
+    noFill();
+
+    for (let j = 0; j < 6; j++) {
+      rotate(PI / 3);
+
+      line(0, 0, 0, -f.size);
+      line(0, -f.size * 0.55, -f.size * 0.25, -f.size * 0.8);
+      line(0, -f.size * 0.55, f.size * 0.25, -f.size * 0.8);
+    }
+
+    pop();
+
+    if (f.life <= 0 || f.y > height + 30) {
+      flakes.splice(i, 1);
+    }
+  }
+}
+
+function mousePressed() {
+  if (mouseX < 0 || mouseX > width || mouseY < 0 || mouseY > height) {
+    return;
+  }
+
+  for (let i = 0; i < 25; i++) {
+    flakes.push({
+      x: mouseX,
+      y: mouseY,
+      vx: random(-2, 2),
+      vy: random(-2, 2),
+      size: random(5, 12),
+      rotation: random(TWO_PI),
+      spin: random(-0.04, 0.04),
+      life: random(100, 200)
+    });
+  }
+}
+
+function keyPressed() {
+  if (key === ' ') {
+    userStartAudio();
+
+    if (music.isPlaying()) {
+      music.pause();
+    } else {
+      music.loop();
+    }
+
+    return false;
   }
 }
