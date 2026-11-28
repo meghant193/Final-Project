@@ -3,7 +3,7 @@ let bgImage;
 function setup() {
   createCanvas(800, 500);
 
-  loadImage("pink.png", function (img) {
+  loadImage("background.png", function (img) {
     bgImage = img;
   });
 }
