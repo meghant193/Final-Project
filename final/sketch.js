@@ -89,11 +89,14 @@ function mousePressed() {
 async function keyPressed() {
   if (key === "m" || key === "M") {
     if (!musicReady) {
-      console.log("Music is still loading...");
+      console.log("Music is still loading");
       return false;
     }
 
     await userStartAudio();
+    await getAudioContext().resume();
+
+    music.setVolume(1);
 
     if (music.isPlaying()) {
       music.pause();
@@ -106,4 +109,3 @@ async function keyPressed() {
     return false;
   }
 }
-
