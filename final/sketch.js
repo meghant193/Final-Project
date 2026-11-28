@@ -1,10 +1,8 @@
 
-
-
-
 let bgImage;
 let music;
 let flakes = [];
+let clickGroup = 0;
 
 function setup() {
   createCanvas(800, 500);
@@ -29,6 +27,35 @@ function draw() {
     background(20, 40, 70);
   }
 
+  for (let i = 0; i < flakes.length; i++) {
+    for (let j = i + 1; j < flakes.length; j++) {
+      let a = flakes[i];
+      let b = flakes[j];
+
+      if (a.group !== b.group) {
+        let d = dist(a.x, a.y, b.x, b.y);
+        let collisionDistance = (a.size + b.size) * 0.7;
+
+        if (d < collisionDistance && (!a.c || !b.c)) {
+          let colors = [
+            [255, 80, 120],
+            [80, 220, 255],
+            [255, 210, 70],
+            [190, 100, 255],
+            [100, 255, 160],
+            [255, 150, 220]
+          ];
+
+          let colorA = random(colors);
+          let colorB = random(colors);
+
+          if (!a.c) a.c = color(colorA[0], colorA[1], colorA[2]);
+          if (!b.c) b.c = color(colorB[0], colorB[1], colorB[2]);
+        }
+      }
+    }
+  }
+
   for (let i = flakes.length - 1; i >= 0; i--) {
     let f = flakes[i];
 
@@ -41,8 +68,13 @@ function draw() {
     translate(f.x, f.y);
     rotate(f.rotation);
 
-    stroke(255, 255, 255, 230);
-    strokeWeight(1.5);
+    if (f.c) {
+      stroke(f.c);
+    } else {
+      stroke(255, 255, 255, 230);
+    }
+
+    strokeWeight(1.8);
     noFill();
 
     for (let j = 0; j < 6; j++) {
@@ -66,6 +98,8 @@ function mousePressed() {
     return;
   }
 
+  clickGroup++;
+
   for (let i = 0; i < 25; i++) {
     flakes.push({
       x: mouseX,
@@ -75,7 +109,9 @@ function mousePressed() {
       size: random(5, 12),
       rotation: random(TWO_PI),
       spin: random(-0.04, 0.04),
-      life: random(100, 200)
+      life: random(100, 200),
+      group: clickGroup,
+      c: null
     });
   }
 }
@@ -98,3 +134,4 @@ function keyPressed() {
     return false;
   }
 }
+
