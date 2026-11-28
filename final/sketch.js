@@ -17,7 +17,7 @@ function setup() {
       console.error("Background loading failed:", err);
     });
 
-  loadSound("music.mp3.mp3")
+  loadSound("music.mp3")
     .then(sound => {
       music = sound;
       musicReady = true;
