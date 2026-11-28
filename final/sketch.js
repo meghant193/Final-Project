@@ -1,10 +1,10 @@
 
 
 
+
 let bgImage;
 let music;
 let flakes = [];
-let musicReady = false;
 
 function setup() {
   createCanvas(800, 500);
@@ -13,19 +13,13 @@ function setup() {
     .then(img => {
       bgImage = img;
     })
-    .catch(err => {
-      console.error("Background loading failed:", err);
+    .catch(error => {
+      console.error("Background loading failed:", error);
     });
 
-  loadSound("music.mp3")
-    .then(sound => {
-      music = sound;
-      musicReady = true;
-      console.log("Music loaded successfully");
-    })
-    .catch(err => {
-      console.error("Music loading failed:", err);
-    });
+  music = new Audio("music.mp3");
+  music.loop = true;
+  music.volume = 0.5;
 }
 
 function draw() {
@@ -53,6 +47,7 @@ function draw() {
 
     for (let j = 0; j < 6; j++) {
       rotate(PI / 3);
+
       line(0, 0, 0, -f.size);
       line(0, -f.size * 0.55, -f.size * 0.25, -f.size * 0.8);
       line(0, -f.size * 0.55, f.size * 0.25, -f.size * 0.8);
@@ -85,13 +80,16 @@ function mousePressed() {
   }
 }
 
-
 function keyPressed() {
   if (key === "m" || key === "M") {
     if (music.paused) {
       music.play()
-        .then(() => console.log("Music started"))
-        .catch(error => console.error("Playback error:", error));
+        .then(() => {
+          console.log("Music started");
+        })
+        .catch(error => {
+          console.error("Music playback failed:", error);
+        });
     } else {
       music.pause();
       console.log("Music paused");
