@@ -85,16 +85,25 @@ function mousePressed() {
   }
 }
 
-function keyPressed() {
-  if (key === " " && musicReady) {
-    userStartAudio();
+
+async function keyPressed() {
+  if (key === "m" || key === "M") {
+    if (!musicReady) {
+      console.log("Music is still loading...");
+      return false;
+    }
+
+    await userStartAudio();
 
     if (music.isPlaying()) {
       music.pause();
+      console.log("Music paused");
     } else {
       music.loop();
+      console.log("Music playing");
     }
 
     return false;
   }
 }
+
