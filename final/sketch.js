@@ -1,5 +1,6 @@
 
 let bgImage;
+let fft;
 let music;
 let flakes = [];
 let clickGroup = 0;
