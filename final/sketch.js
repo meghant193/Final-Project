@@ -66,6 +66,44 @@ function draw() {
   let amp = getEnergy(spectrum, 20, 150); // might have to change spectrum values (for treble too)
   let treble = getEnergy(spectrum, 300, 3000);
 
+  noFill();
+  let waveWidth = 280;
+  let startX = width / 2 - waveWidth - 40;
+  let endX = width / 2 - 40;
+  let baseY = height / 2 - 85;
+
+  let dynamicEnergy = max(bassBoost, trebleBoost);
+
+  for (let layer = 0; layer < 4; layer++) {
+    let waveAlpha = map(layer, 0, 3, 255, 60);
+    stroke(255, waveAlpha);
+    strokeWeight(map(layer, 0, 3, 2.8, 1));
+
+    beginShape();
+    for (let x = startX; x <= endX; x += 3) {
+      let normX = map(x, startX, endX, 0, 1);
+
+      
+      let envelope = pow(sin(normX * 180), 1.5);
+
+     
+      let waveIndex = floor(map(normX, 0, 1, 0, wave.length - 1));
+      let liveSample = wave[waveIndex]; 
+
+    
+      let maxHeight = map(dynamicEnergy, 0, 1, 3, 85) * (1 - layer * 0.14);
+      let frequency = 2.5 + layer * 0.7;
+      let speed = frameCount * (7 - layer * 1.3);
+
+      let sinePart = sin(normX * 360 * frequency - speed) * maxHeight;
+      let audioRipple = liveSample * 110 * (1 - layer * 0.2);
+
+      let y = baseY + (sinePart + audioRipple) * envelope;
+      vertex(x, y);
+    }
+    endShape();
+  }
+
   for (let i = 0; i < flakes.length; i++) {
     for (let j = i + 1; j < flakes.length; j++) {
       let a = flakes[i];
