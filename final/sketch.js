@@ -4,7 +4,10 @@ let music;
 let flakes = [];
 let clickGroup = 0;
 let lyrics = [
-  time: 0.0, text: "
+  time: 5.0, text: "I love those J-I-N-G-L-E bells"
+  time: 9.0, text: "Oh, those holiday J-I-N-G-L-E bells"
+  time: 15.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" 
+  time: 21.0, text: "I love those J-I-N-G-L-E bells"
   
 
 function setup() {
