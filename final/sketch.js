@@ -39,6 +39,7 @@ let lyrics = [
 
 function setup() {
   createCanvas(800, 500);
+  angleMode(DEGREES);
 
   loadImage("background.png")
     .then(img => {
@@ -167,6 +168,27 @@ function draw() {
     if (f.life <= 0 || f.y > height + 30) {
       flakes.splice(i, 1);
     }
+  }
+  writeLyrics();
+}
+
+function writeLyrics() {
+  let currentLyric= "";
+  for (let i = 0; i < lyrics.length; i++) {
+    if (music.currentTime >= lyrics[i].time) {
+      currentLyric = lyrics[i].text;
+    }
+  }
+
+  if (currentLyric !== "") {
+    push();
+    textAlign(CENTER,CENTER);
+    textSize(20);
+
+    noStroke();
+    fill(255);
+    text(currentLyric, width / 2, height - 50);
+    pop();
   }
 }
 
