@@ -34,7 +34,7 @@ let lyrics = [
   time: 109.0, text: "I love those jingle bells all the way" 
   time: 114.0, text: "Jingle all the way"
   time: 119.0, text: "Merry Christmas!"
-  ]
+  ];
 
 function setup() {
   createCanvas(800, 500);
