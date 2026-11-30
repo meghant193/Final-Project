@@ -61,7 +61,7 @@ function draw() {
   } else {
     background(20, 40, 70);
   }
- let wave = fft.waveform();
+  let wave = fft.waveform();
   let spectrum = fft.analyze();
   let amp = getEnergy(spectrum, 20, 150);
   let treble = getEnergy(spectrum, 300, 3000);
