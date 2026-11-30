@@ -49,13 +49,8 @@ function setup() {
     });
 
   fft = new p5.FFT(512, .5);
-
-  loadSound("./audio/Justin Bieber - Company.mp3").then((loadedSound) => {
-    music = loadedSound;
-    music.connect(fft);
-    console.log("audio loaded");
-  });
   music = new Audio("Jingle Bells.mp3");
+  music.connect(fft);
   music.loop = true;
   music.volume = 0.5;
 }
