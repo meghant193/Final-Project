@@ -3,6 +3,9 @@ let bgImage;
 let music;
 let flakes = [];
 let clickGroup = 0;
+let lyrics = [
+  time: 0.0, text: "
+  
 
 function setup() {
   createCanvas(800, 500);
