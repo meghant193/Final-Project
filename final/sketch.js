@@ -63,7 +63,7 @@ function draw() {
   }
   let wave = fft.waveform();
   let spectrum = fft.analyze();
-  let amp = getEnergy(spectrum, 20, 150);
+  let amp = getEnergy(spectrum, 20, 150); // might have to change spectrum values (for treble too)
   let treble = getEnergy(spectrum, 300, 3000);
 
   for (let i = 0; i < flakes.length; i++) {
