@@ -18,7 +18,7 @@ function setup() {
       console.error("Background loading failed:", error);
     });
 
-  music = new Audio("music.mp3");
+  music = new Audio("Jingle Bells.mp3");
   music.loop = true;
   music.volume = 0.5;
 }
