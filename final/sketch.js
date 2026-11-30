@@ -4,36 +4,36 @@ let music;
 let flakes = [];
 let clickGroup = 0;
 let lyrics = [
-  time: 5.0, text: "I love those J-I-N-G-L-E bells"
-  time: 9.0, text: "Oh, those holiday J-I-N-G-L-E bells"
-  time: 15.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" 
-  time: 21.0, text: "I love those J-I-N-G-L-E bells"
-  time: 27.0, text: "Jingle bells, jingle bells" 
-  time: 30.0, text: "Jingle all the way"
-  time: 33.0, text: "Oh, what fun it is to ride" 
-  time: 35.0, text: "In a one-horse open sleigh"
-  time: 38.0, text: "Jingle bells, jingle bells"
-  time: 42.0, text: "Jingle all the way" 
-  time: 45.0, text: "Oh, what fun it is to ride"
-  time: 47.0, text: "In a one-horse open sleigh"
-  time: 50.0, text: "Dashing through the snow"
-  time: 53.0, text: "In a one-horse open sleigh"
-  time: 55.0, text: "O'er the fields we go" 
-  time: 58.0, text: "Laughing all the way"
-  time: 61.0, text: "Bells on bob-tail ring" 
-  time: 64.0, text: "Making our spirits bright"
-  time: 66.0, text: "What fun it is to ride and sing" 
-  time: 69.0, text: "A sleighing song tonight"
-  time: 83.0, text: "Jingle bells, jingle, jingle bells" 
-  time: 86.0, text: "Jingle all the way" 
-  time: 89.0, text: "Oh, what fun it is to ride"
-  time: 91.0, text: "In a one-horse open sleigh"
-  time: 93.0, text: "I love those J-I-N-G-L-E bells"
-  time: 98.0, text: "Oh, those holiday J-I-N-G-L-E bells"
-  time: 104.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" 
-  time: 109.0, text: "I love those jingle bells all the way" 
-  time: 114.0, text: "Jingle all the way"
-  time: 119.0, text: "Merry Christmas!"
+  {  time: 5.0, text: "I love those J-I-N-G-L-E bells" },
+  { time: 9.0, text: "Oh, those holiday J-I-N-G-L-E bells" },
+  { time: 15.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" },
+  { time: 21.0, text: "I love those J-I-N-G-L-E bells" },
+  { time: 27.0, text: "Jingle bells, jingle bells" },
+  { time: 30.0, text: "Jingle all the way" },
+  { time: 33.0, text: "Oh, what fun it is to ride" },
+  { time: 35.0, text: "In a one-horse open sleigh" },
+  { time: 38.0, text: "Jingle bells, jingle bells" },
+  { time: 42.0, text: "Jingle all the way" },
+  { time: 45.0, text: "Oh, what fun it is to ride" },
+  { time: 47.0, text: "In a one-horse open sleigh" },
+  { time: 50.0, text: "Dashing through the snow" },
+  { time: 53.0, text: "In a one-horse open sleigh" },
+  { time: 55.0, text: "O'er the fields we go" },
+  { time: 58.0, text: "Laughing all the way" },
+  { time: 61.0, text: "Bells on bob-tail ring" },
+  { time: 64.0, text: "Making our spirits bright" },
+  { time: 66.0, text: "What fun it is to ride and sing" },
+  { time: 69.0, text: "A sleighing song tonight" },
+  { time: 83.0, text: "Jingle bells, jingle, jingle bells" },
+  { time: 86.0, text: "Jingle all the way" },
+  { time: 89.0, text: "Oh, what fun it is to ride" },
+  { time: 91.0, text: "In a one-horse open sleigh" },
+  { time: 93.0, text: "I love those J-I-N-G-L-E bells" },
+  { time: 98.0, text: "Oh, those holiday J-I-N-G-L-E bells" },
+  { time: 104.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" },
+  { time: 109.0, text: "I love those jingle bells all the way" },
+  { time: 114.0, text: "Jingle all the way" },
+  { time: 119.0, text: "Merry Christmas!" },
   ];
 
 function setup() {
