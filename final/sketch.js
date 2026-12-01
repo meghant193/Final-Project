@@ -1,7 +1,13 @@
 
 let bgImage;
-let fft;
 let music;
+
+let audioContext;
+let analyser;
+let sourceNode;
+
+let waveformData;
+let spectrumData;
 let flakes = [];
 let clickGroup = 0;
 let lyrics = [
