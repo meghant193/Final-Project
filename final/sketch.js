@@ -78,10 +78,30 @@ function draw() {
   } else {
     background(20, 40, 70);
   }
-  let wave = fft.waveform();
-  let spectrum = fft.analyze();
-  let amp = getEnergy(spectrum, 20, 150); // might have to change spectrum values (for treble too)
-  let treble = getEnergy(spectrum, 300, 3000);
+  analyser.getByteTimeDomainData(waveformData);
+analyser.getByteFrequencyData(spectrumData);
+
+let wave = Array.from(waveformData, value => (value - 128) / 128);
+
+function getBandEnergy(low, high) {
+  let nyquist = audioContext.sampleRate / 2;
+
+  let start = floor(low / nyquist * spectrumData.length);
+  let end = floor(high / nyquist * spectrumData.length);
+
+  let sum = 0;
+  let count = 0;
+
+  for (let i = start; i <= end; i++) {
+    sum += spectrumData[i];
+    count++;
+  }
+
+  return count > 0 ? sum / count / 255 : 0;
+}
+
+let bassBoost = getBandEnergy(20, 150);
+let trebleBoost = getBandEnergy(300, 3000);
 
   noFill();
   let waveWidth = 280;
