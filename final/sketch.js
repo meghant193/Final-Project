@@ -232,6 +232,33 @@ function writeLyrics() {
     text(currentLyric, width / 2, height/2);
     pop();
   }
+
+  if (currentLyric === "Merry Christmas!") {
+    push();
+    textAlign(CENTER,CENTER);
+    textFont('Georgia');
+    textSize(50);
+    textStyle(BOLDITALIC);
+    noStroke();
+
+    let textGradient = drawingContext.createLinearGradient(
+      width / 2 - 160, 0,
+      width / 2 + 160, 0
+    );
+    textGradient.addColorStop(0, "rgb(255, 40, 40)"); 
+    textGradient.addColorStop(1, "rgb(40, 220, 90)");
+    drawingContext.shadowOffsetX = 5;
+    drawingContext.shadowOffsetY = -5;
+    drawingContext.shadowBlur = 15;
+    drawingContext.shadowColor = 'rgba(0, 0, 0, 0.7)';
+    drawingContext.fillStyle = textGradient;
+    fill(255,0,0);
+    text("Merry Christmas!", width / 2, height/2);
+    pop();
+  }
+
+
+
 }
 
 function mousePressed() {
