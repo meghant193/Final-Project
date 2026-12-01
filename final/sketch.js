@@ -192,7 +192,7 @@ let trebleBoost = getBandEnergy(300, 3000);
     noFill();
 
     for (let j = 0; j < 6; j++) {
-      rotate(PI / 3);
+      rotate(60);
 
       line(0, 0, 0, -f.size);
       line(0, -f.size * 0.55, -f.size * 0.25, -f.size * 0.8);
