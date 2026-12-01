@@ -21,7 +21,7 @@ let lyrics = [
   { time: 35.0, text: "In a one-horse open sleigh" },
   { time: 38.0, text: "Jingle bells, jingle bells" },
   { time: 42.0, text: "Jingle all the way" },
-  { time: 45.0, text: "Oh, what fun it is to ride" },
+  { time: 44.0, text: "Oh, what fun it is to ride" },
   { time: 47.0, text: "In a one-horse open sleigh" },
   { time: 50.0, text: "Dashing through the snow" },
   { time: 53.0, text: "In a one-horse open sleigh" },
