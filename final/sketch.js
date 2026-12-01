@@ -13,7 +13,7 @@ let clickGroup = 0;
 let lyrics = [
   {  time: 5.0, text: "I love those J-I-N-G-L-E bells" },
   { time: 9.0, text: "Oh, those holiday J-I-N-G-L-E bells" },
-  { time: 15.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" },
+  { time: 15.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-S" },
   { time: 21.0, text: "I love those J-I-N-G-L-E bells" },
   { time: 27.0, text: "Jingle bells, jingle bells" },
   { time: 30.0, text: "Jingle all the way" },
