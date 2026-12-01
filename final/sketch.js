@@ -221,11 +221,15 @@ function writeLyrics() {
   if (currentLyric !== "") {
     push();
     textAlign(CENTER,CENTER);
-    textSize(20);
-
+    textSize(30);
+    textStyle(BOLD);
     noStroke();
-    fill(255);
-    text(currentLyric, width / 2, height - 50);
+    drawingContext.shadowOffsetX = 5;
+    drawingContext.shadowOffsetY = -5;
+    drawingContext.shadowBlur = 10;
+    drawingContext.shadowColor = 'yellow';
+    fill(255,255,60);
+    text(currentLyric, width / 2, height/2);
     pop();
   }
 }
