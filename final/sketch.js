@@ -251,8 +251,11 @@ function mousePressed() {
   }
 }
 
-function keyPressed() {
+async function keyPressed() {
   if (key === "m" || key === "M") {
+
+    await audioContext.resume();
+
     if (music.paused) {
       music.play()
         .then(() => {
@@ -269,4 +272,3 @@ function keyPressed() {
     return false;
   }
 }
-
