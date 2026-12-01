@@ -242,7 +242,7 @@ function mousePressed() {
       vx: random(-2, 2),
       vy: random(-2, 2),
       size: random(5, 12),
-      rotation: random(TWO_PI),
+      rotation: random(360),
       spin: random(-0.04, 0.04),
       life: random(100, 200),
       group: clickGroup,
