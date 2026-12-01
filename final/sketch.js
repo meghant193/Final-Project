@@ -217,27 +217,29 @@ function writeLyrics() {
       currentLyric = lyrics[i].text;
     }
   }
-  if (currentLyric === "Merry Christmas!") {
+if (currentLyric === "Merry Christmas!") {
     push();
-    textAlign(CENTER,CENTER);
-    textFont('Georgia');
-    textSize(50);
-    textStyle(BOLDITALIC);
-    noStroke();
-
+    textFont("cursive");
+    textSize(68);
+    textStyle(ITALIC);
+    drawingContext.textAlign = "center";
+    drawingContext.textBaseline = "middle";
     let textGradient = drawingContext.createLinearGradient(
-      width / 2 - 160, 0,
-      width / 2 + 160, 0
-    );
-    textGradient.addColorStop(0, "rgb(255, 40, 40)"); 
-    textGradient.addColorStop(1, "rgb(40, 220, 90)");
-    drawingContext.shadowOffsetX = 5;
-    drawingContext.shadowOffsetY = -5;
-    drawingContext.shadowBlur = 15;
-    drawingContext.shadowColor = 'rgb(255, 80, 100)';
+    width / 2 - 220, 0,
+    width / 2 + 220, 0);
+    textGradient.addColorStop(0, "rgb(255, 50, 70)");   // Bright Red
+    textGradient.addColorStop(1, "rgb(50, 255, 110)");  // Bright Green
+    drawingContext.shadowOffsetX = 0;
+    drawingContext.shadowOffsetY = 0;
+    drawingContext.shadowBlur = 22;
+    drawingContext.shadowColor = "rgb(255, 80, 100)";
     drawingContext.fillStyle = textGradient;
-    fill(255,0,0);
-    text("Merry Christmas!", width / 2, height/2);
+    drawingContext.fillText("Merry Christmas!", width / 2, height / 2);
+    drawingContext.shadowBlur = 8;
+    drawingContext.shadowColor = "rgb(120, 255, 150)";
+    drawingContext.strokeStyle = "rgba(255, 255, 255, 0.85)";
+    drawingContext.lineWidth = 1.5;
+    drawingContext.strokeText("Merry Christmas!", width / 2, height / 2);
     pop();
   }
   else if (currentLyric !== "") {
