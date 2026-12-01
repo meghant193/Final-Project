@@ -217,22 +217,6 @@ function writeLyrics() {
       currentLyric = lyrics[i].text;
     }
   }
-
-  if (currentLyric !== "") {
-    push();
-    textAlign(CENTER,CENTER);
-    textSize(30);
-    textStyle(BOLD);
-    noStroke();
-    drawingContext.shadowOffsetX = 5;
-    drawingContext.shadowOffsetY = -5;
-    drawingContext.shadowBlur = 10;
-    drawingContext.shadowColor = 'yellow';
-    fill(255,255,60);
-    text(currentLyric, width / 2, height/2);
-    pop();
-  }
-
   if (currentLyric === "Merry Christmas!") {
     push();
     textAlign(CENTER,CENTER);
@@ -250,10 +234,24 @@ function writeLyrics() {
     drawingContext.shadowOffsetX = 5;
     drawingContext.shadowOffsetY = -5;
     drawingContext.shadowBlur = 15;
-    drawingContext.shadowColor = 'rgba(0, 0, 0, 0.7)';
+    drawingContext.shadowColor = 'rgb(255, 80, 100)';
     drawingContext.fillStyle = textGradient;
     fill(255,0,0);
     text("Merry Christmas!", width / 2, height/2);
+    pop();
+  }
+  else if (currentLyric !== "") {
+    push();
+    textAlign(CENTER,CENTER);
+    textSize(30);
+    textStyle(BOLD);
+    noStroke();
+    drawingContext.shadowOffsetX = 5;
+    drawingContext.shadowOffsetY = -5;
+    drawingContext.shadowBlur = 10;
+    drawingContext.shadowColor = 'yellow';
+    fill(255,255,60);
+    text(currentLyric, width / 2, height/2);
     pop();
   }
 }
