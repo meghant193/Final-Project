@@ -227,8 +227,8 @@ if (currentLyric === "Merry Christmas!") {
     let textGradient = drawingContext.createLinearGradient(
     width / 2 - 220, 0,
     width / 2 + 220, 0);
-    textGradient.addColorStop(0, "rgb(255, 50, 70)");   // Bright Red
-    textGradient.addColorStop(1, "rgb(50, 255, 110)");  // Bright Green
+    textGradient.addColorStop(0, "rgb(255, 50, 70)");   
+    textGradient.addColorStop(1, "rgb(50, 255, 110)"); 
     drawingContext.shadowOffsetX = 0;
     drawingContext.shadowOffsetY = 0;
     drawingContext.shadowBlur = 22;
