@@ -72,6 +72,8 @@ analyser.connect(audioContext.destination);
 waveformData = new Uint8Array(analyser.fftSize);
 spectrumData = new Uint8Array(analyser.frequencyBinCount);
 
+}
+
 function draw() {
   if (bgImage) {
     image(bgImage, 0, 0, width, height);
