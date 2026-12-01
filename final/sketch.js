@@ -55,12 +55,22 @@ function setup() {
       console.error("Background loading failed:", error);
     });
 
-  fft = new p5.FFT(512, .5);
-  music = new Audio("Jingle Bells.mp3");
-  music.connect(fft);
-  music.loop = true;
-  music.volume = 0.5;
-}
+music = new Audio("Jingle Bells.mp3");
+music.loop = true;
+music.volume = 0.5;
+
+audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+analyser = audioContext.createAnalyser();
+analyser.fftSize = 1024;
+
+sourceNode = audioContext.createMediaElementSource(music);
+
+sourceNode.connect(analyser);
+analyser.connect(audioContext.destination);
+
+waveformData = new Uint8Array(analyser.fftSize);
+spectrumData = new Uint8Array(analyser.frequencyBinCount);
 
 function draw() {
   if (bgImage) {
