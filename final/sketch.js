@@ -37,7 +37,7 @@ let lyrics = [
   { time: 91.0, text: "In a one-horse open sleigh" },
   { time: 93.0, text: "I love those J-I-N-G-L-E bells" },
   { time: 98.0, text: "Oh, those holiday J-I-N-G-L-E bells" },
-  { time: 104.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-E-S" },
+  { time: 104.0, text: "Oh, those happy J-I-N-G-L-E B-E double L-S" },
   { time: 109.0, text: "I love those jingle bells all the way" },
   { time: 114.0, text: "Jingle all the way" },
   { time: 119.0, text: "Merry Christmas!" },
