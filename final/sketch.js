@@ -1,11 +1,9 @@
 
 let bgImage;
 let music;
-
 let audioContext;
 let analyser;
 let sourceNode;
-
 let waveformData;
 let spectrumData;
 let flakes = [];
